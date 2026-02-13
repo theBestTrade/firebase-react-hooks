@@ -74,6 +74,16 @@ function HomePage(props) {
 					className={classes.submit}>
 					Dashboard
           		</Button>
+				<Button
+					type="button"
+					fullWidth
+					variant="contained"
+					color="secondary"
+					component="a"
+					href="/tetris.html"
+					className={classes.submit}>
+					Tetris Game
+          		</Button>
 			</Paper>
 		</main>
 	)

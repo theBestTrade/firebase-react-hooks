@@ -1,0 +1,154 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at top, #1f2a44, #0b1220 55%);
+  color: #e5edff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.tetris-app {
+  width: min(940px, 100%);
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(260px, 1fr);
+  gap: 24px;
+  background: rgba(10, 16, 28, 0.86);
+  border: 1px solid rgba(116, 139, 255, 0.35);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+.panel {
+  background: rgba(16, 24, 42, 0.75);
+  border: 1px solid rgba(121, 156, 255, 0.2);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+}
+
+p {
+  margin: 6px 0;
+  color: #c5d4ff;
+}
+
+.stats {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(12, 20, 34, 0.85);
+  border: 1px solid rgba(122, 140, 224, 0.2);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.stat .label {
+  color: #9cb4ff;
+}
+
+.stat .value {
+  font-weight: 700;
+  color: #f5f7ff;
+}
+
+#next {
+  margin-top: 8px;
+  width: 100%;
+  max-width: 150px;
+  image-rendering: pixelated;
+  border: 1px solid rgba(140, 163, 255, 0.35);
+  border-radius: 8px;
+  background: rgba(8, 12, 22, 0.9);
+}
+
+.controls {
+  margin-top: 16px;
+  display: grid;
+  gap: 6px;
+}
+
+button {
+  margin-top: 14px;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #08132e;
+  background: linear-gradient(135deg, #86a8ff, #5be4ff);
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.04);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.game-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+#board {
+  width: min(100%, 360px);
+  aspect-ratio: 1 / 2;
+  image-rendering: pixelated;
+  border: 2px solid rgba(134, 168, 255, 0.65);
+  border-radius: 10px;
+  background: #0a1120;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  padding: 12px;
+  font-weight: 700;
+  color: #d8e3ff;
+  text-shadow: 0 2px 7px rgba(0, 0, 0, 0.75);
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .tetris-app {
+    grid-template-columns: 1fr;
+  }
+
+  #board {
+    width: min(100%, 300px);
+  }
+}
